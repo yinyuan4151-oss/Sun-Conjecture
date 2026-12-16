@@ -1,0 +1,17 @@
+Direct minimum cell at 23002900000000. 397 primes. Weight x 1000 = 2846838.
+Direct minimum cell at 27050600000000. 1412 primes. Weight x 1000 = 11990956.
+Direct minimum cell at 29003000000000. 2536 primes. Weight x 1000 = 23135599.
+Direct minimum cell at 29429100000000. 2877 primes. Weight x 1000 = 26699348.
+Direct minimum cell at 29429960000000. 110 primes. Weight x 1000 = 1137254.
+Direct minimum cell at 44952775000000000. 776 primes. Weight x 1000 = 6657025.
+Direct minimum cell at 213202500000000. 2794 primes. Weight x 1000 = 26813472.
+Direct minimum cell at 255780000000000. 649 primes. Weight x 1000 = 6898632.
+Rechecked 1770000 cells. Least weight x 1000 = 2846838 at 23002900000000.
+Rechecked 1770000 cells. Least weight x 1000 = 11990956 at 27050600000000.
+Rechecked 8850000 cells. Least weight x 1000 = 23135599 at 29003000000000.
+Rechecked 8850000 cells. Least weight x 1000 = 26699348 at 29429100000000.
+Rechecked 8850000 cells. Least weight x 1000 = 1137254 at 29429960000000.
+Rechecked 3872000 cells. Least weight x 1000 = 6657025 at 44952775000000000.
+Rechecked 38720000 cells. Least weight x 1000 = 26813472 at 213202500000000.
+Rechecked 19360000 cells. Least weight x 1000 = 6898632 at 255780000000000.
+Verified all grid weights and first minimum locations.

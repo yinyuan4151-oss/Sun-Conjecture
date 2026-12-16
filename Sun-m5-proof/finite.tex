@@ -1,0 +1,137 @@
+\section{Finite verification through \texorpdfstring{\(10^{10}\)}{10 billion}}\label{sec:finite}
+
+For completeness we describe the entire first computation.
+For \(p>5\) use \(q=\lfloor p/5\rfloor\), \(u=\lfloor2p/5\rfloor\).
+A horizontal edge of the Newton polygon of \(P_N\) records the
+nonzero roots of the reciprocal modulo \(p\), and a positive edge
+of width \(b\) and height \(a\) accounts for reciprocal roots of
+valuation \(a/b\). In any rational factor their number must be a
+multiple of \(b/\gcd(a,b)\). This is the usual Newton polygon
+theorem, or follows by summing the valuations on each Galois orbit.
+
+\subsection{Two local tests}
+
+If \(5N/2<p<5N\), the reduction of \(P_N\) is \(H_p\), and the
+only positive edge goes from \((q,0)\) to \((N,1)\).
+Thus a factor degree is a subset sum of the degrees of the
+irreducible factors of \(H_p\), counted with multiplicity, plus
+either 0 or \(N-q\). For \(p>5N\) one can just use subset sums
+of factor degrees of \(P_N\bmod p\), which has full degree.
+
+For the main test assume
+\begin{equation}\label{eq:two}
+                    (u+1)p\le N<p^2 .
+\end{equation}
+Set \(U=P_u\) and define \(G\) over \(\mathbb F_p\) by
+\[
+ [x^j]G=\begin{cases}
+  5a_j\left(\displaystyle\sum_{b=1}^{5j}1/b
+                   -\displaystyle\sum_{b=1}^j1/b\right)&0\le j\le q,\\
+  5a_j/p&q< j\le u,\\
+  0&j>u .
+ \end{cases}
+\]
+In the middle line divide in the integers before reducing.
+One has
+\begin{equation}\label{eq:double}
+ P_N(x)\equiv U(x)U(x^p)+p G(x)(\theta U)(x^p)\pmod {p^2}.
+\end{equation}
+Indeed \(a_{ip}\equiv a_i\bmod p^2\), by multiplying the units
+in blocks of length \(p\), using \(\sum_{b=1}^{p-1}1/b\equiv0\bmod p\).
+For \(j\le q\) expand \(a_{ip+j}/a_{ip}\) to first order in \(ip\).
+For \(q<j\le u\) the single factor \(p\) among \(1,\ldots,5j\)
+becomes \(p(1+5i)\), so the ratio is \(a_j(1+5i)\bmod p^2\).
+For larger \(j<p\), or for \(u<i<p\), the coefficients vanish
+modulo \(p^2\). All the needed pairs \(i,j\le u\) occur by
+\eqref{eq:two}. This proves \eqref{eq:double}.
+
+We use only primes in this test satisfying
+\begin{equation}\label{eq:good}
+                         \gcd(H_p,H_p'G)=1 .
+\end{equation}
+The reduction is \(H_p^{p+1}\), and all \(p+1\) copies of any
+one irreducible factor \(\phi\) must go together.
+Otherwise both rational factors, normalized integrally at 0,
+would vanish modulo \(p\) at a lift of a root of \(\phi\) in an
+unramified extension. Their product would vanish modulo \(p^2\).
+But both \(U(x)\) and \(U(x^p)\) vanish modulo \(p\) there, whereas
+\(G(x)(\theta U)(x^p)\) is a unit by \eqref{eq:good}.
+This contradicts \eqref{eq:double}. Thus the contribution from the
+horizontal edge is \(p+1\) times a subset sum of the distinct
+irreducible factor degrees of \(H_p\).
+
+For the remaining edges use the exact formula
+\begin{equation}\label{eq:valsecond}
+ v_p(a_k)=\lfloor5k/p^2\rfloor+\lfloor5(k\bmod p)/p\rfloor
+              \qquad(k<p^2).
+\end{equation}
+To specify the implementation, write \(N=mp+r\),
+\(l=\lfloor5N/p^2\rfloor\). At each height \(j\) use the last
+index having valuation at most \(j\). For \(0\le j<l\) it is
+\(\lfloor(j+1)p/5\rfloor p+q\). For \(j=l+i\), \(i=0,\ldots,4\),
+it is
+\[
+ mp+\min\left(r,\max\left(\left\lfloor\frac{(i+1)p}{5}\right\rfloor,
+     \min\left(s,\left\lfloor\frac{(i+2)p}{5}\right\rfloor\right)
+     \right)\right),\qquad s=\left\lfloor\frac{lp^2-1}5\right\rfloor-mp.
+\]
+For \(j<l\), the last block in which the first floor of
+\eqref{eq:valsecond} can be at most \(j\) starts at
+\(\lfloor(j+1)p/5\rfloor p\). Throughout the first \(q+1\)
+positions there, the first floor equals \(j\) and the second
+floor is zero. For heights at least \(l\) it suffices to consult
+the last block \(mp,\ldots,mp+r\). Its first floor is \(l-1\)
+through residue \(s\) (an empty range if \(s<0\)), then \(l\).
+This gives the stated formula.
+Stop when \(N\) is reached. The lower hull of these rightmost
+points gives all positive slopes. Add the permitted multiples
+of each reduced denominator to the horizontal contributions and
+intersect the possible degrees for different primes.
+
+\subsection{Certifying whole intervals}
+
+Often one can omit the factorizations of \(H_p\) altogether.
+Under \eqref{eq:two} and \eqref{eq:good}, put
+\(L_0=q(p+1)\), \(L_1=up+q\), and suppose
+\[
+ r\le q,\qquad 5N<3p^2,\qquad N<2L_1-L_0 .
+\]
+The positive edges join \((L_0,0),(L_1,1),(N,2)\) by
+\eqref{eq:valsecond}. Both have height 1, so the factor missing
+the last edge has positive degree belonging to
+\[
+ \mathcal A_p=\{i(p+1)+b:0\le i\le q,\quad
+                       b\in\{0,(u-q)p\}\}\setminus\{0\}.
+\]
+If three primes have pairwise disjoint sets \(\mathcal A_p\),
+one of the two factors must miss the last edge for two of the
+primes, an impossibility. Pairwise disjointness is tested by the
+Chinese remainder theorem on each of the four pairs of arithmetic
+progressions, respecting both endpoints and excluding 0.
+The test remains valid through the minimum, over the three primes, of
+\[
+             N+q-r,\qquad \lfloor(3p^2-1)/5\rfloor,\qquad
+                        2L_1-L_0-1 .
+\]
+For instance, \(1567,1531,1499\) certify
+\(1000000\le N\le1000049\). This shortcut requires no hypothesis
+about the distribution of primes satisfying \eqref{eq:good}.
+
+The command \texttt{python3 -B verify.py 10000000000}
+starts at 2, uses the interval test first and otherwise checks a
+single index. It stops with an error at any uncovered index.
+For each finite-field factorization used in this calculation, the
+program multiplies the factors back and checks them by Rabin's test.
+The exact counts were
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Test & Number of indices\\ \midrule
+Degree one & \(1\)\\
+Single-digit or full-degree reduction & \(493\)\\
+Two-digit test & \(585\,765\)\\
+Three-prime test (\(2\,443\,262\) intervals) & \(9\,999\,413\,741\)\\ \midrule
+Total & \(10\,000\,000\,000\)\\
+\bottomrule
+\end{tabular}
+\end{center}

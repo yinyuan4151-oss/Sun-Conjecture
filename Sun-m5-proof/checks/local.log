@@ -1,0 +1,29 @@
+Pair lifts 25 last (5, 7, 4) seconds 0.0
+Pair lifts 50 last (25, 0, 24) seconds 0.2
+Pair lifts 75 last (25, 1, 24) seconds 0.5
+Pair lifts 100 last (25, 2, 24) seconds 0.7
+Pair lifts 125 last (25, 5, 24) seconds 1.1
+Pair lifts 150 last (25, 7, 24) seconds 1.5
+Pair lifts 175 last (125, 5, 26) seconds 3.1
+Pair lifts 200 last (3125, 0, 0) seconds 10.1
+Passed 213 pair lifts.
+Tail passed. K = 5 L = 25 R = 5 accuracy 35
+Tail passed. K = 5 L = 25 R = 16 accuracy 32
+Tail passed. K = 5 L = 50 R = 6 accuracy 37
+Tail passed. K = 5 L = 125 R = 18 accuracy 32
+Tail passed. K = 25 L = 125 R = 25 accuracy 35
+Tail passed. K = 25 L = 125 R = 80 accuracy 32
+Tail passed. K = 25 L = 250 R = 26 accuracy 37
+Tail passed. K = 25 L = 625 R = 90 accuracy 32
+Tail passed. K = 125 L = 625 R = 125 accuracy 35
+Tail passed. K = 125 L = 625 R = 400 accuracy 32
+Tail passed. K = 125 L = 1250 R = 126 accuracy 45
+Tail passed. K = 125 L = 3125 R = 450 accuracy 32
+Tail passed. K = 625 L = 3125 R = 625 accuracy 35
+Tail passed. K = 625 L = 3125 R = 2000 accuracy 32
+Tail passed. K = 625 L = 6250 R = 626 accuracy 51
+Tail passed. K = 625 L = 15625 R = 2250 accuracy 32
+Tail passed. K = 3125 L = 15625 R = 3125 accuracy 35
+Tail passed. K = 3125 L = 15625 R = 10000 accuracy 32
+Tail passed. K = 3125 L = 31250 R = 3126 accuracy 53
+Passed 19 tail checks.

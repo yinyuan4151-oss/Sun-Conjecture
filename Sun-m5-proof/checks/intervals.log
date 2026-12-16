@@ -1,0 +1,9 @@
+log N in [23,200], 32 -> 200, cells=1770000, minimum weight x 1000=2846838, first minimum at x*10^12=23002900000000, seconds=0.00341946
+log N in [23,200], 200 -> 1200, cells=1770000, minimum weight x 1000=11990956, first minimum at x*10^12=27050600000000, seconds=0.0490398
+log N in [23,200], 1200 -> 2000, cells=8850000, minimum weight x 1000=23135599, first minimum at x*10^12=29003000000000, seconds=0.406882
+log N in [23,200], 2000 -> 3125, cells=8850000, minimum weight x 1000=26699348, first minimum at x*10^12=29429100000000, seconds=0.573296
+log N in [200,97000], 32 -> 200, cells=3872000, minimum weight x 1000=6657025, first minimum at x*10^12=44952775000000000, seconds=0.779203
+log N in [200,97000], 200 -> 3125, cells=38720000, minimum weight x 1000=26813472, first minimum at x*10^12=213202500000000, seconds=14.5234
+log N in [23,200], 3125 -> lambda, cells=8850000, minimum weight x 1000=1137254, first minimum at x*10^12=29429960000000, seconds=0.274434
+log N in [200,97000], 3125 -> lambda, cells=19360000, minimum weight x 1000=6898632, first minimum at x*10^12=255780000000000, seconds=1.45234
+Verified all interval checks.

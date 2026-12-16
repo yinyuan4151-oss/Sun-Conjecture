@@ -1,0 +1,76 @@
+\section{Size and reduction of the coefficients}\label{sec:basic}
+
+The coefficients are multinomial integers, so \(P_N\) is primitive.
+As its constant and leading coefficients are nonzero, taking the
+reciprocal preserves a factorization into positive degrees. In what
+follows \(\theta=x\,d/dx\), and \(v_p\) denotes the valuation
+normalized by \(v_p(p)=1\).
+
+Put \(c_j=a_j/A^j\).
+The ratios \(c_j/c_{j-1}=\prod_{l=1}^4(1-l/(5j))\)
+are strictly increasing to 1. In particular every root
+\(\alpha\) of \(F_N\) satisfies
+\begin{equation}\label{eq:radius}
+                             0<|\alpha|<A .
+\end{equation}
+Indeed with \(y=Ax\),
+\begin{equation}\label{eq:circle}
+ (1-y)P_N(y/A)=1-\sum_{j=1}^N(c_{j-1}-c_j)y^j-c_N y^{N+1}.
+\end{equation}
+The subtracted coefficients are strictly positive and sum to 1.
+The triangle inequality and its equality case exclude \(|y|\le1\)
+except for \(y=1\), which is not a zero of \(P_N(y/A)\).
+
+When \(N>10^{10}\), we also have
+\begin{equation}\label{eq:near}
+                         |\alpha|> A N^{-32/N}.
+\end{equation}
+For \(|y|\ge N^{32/N}\), compare the last term of
+\eqref{eq:circle} to all the others. Since
+\(c_j/c_{j-1}\ge(1-1/j)^4\), \(c_N\ge c_1/N^4\).
+The constant and the terms up to \(N/2\) have total modulus
+at most \(2|y|^{N/2}\), less than \(0.01c_N|y|^{N+1}\).
+For \(j>N/2\),
+\[
+ c_{j-1}-c_j\le(2/j)c_{j-1}
+   \le (2/j)(N/(j-1))^4 c_N\le324c_N/N.
+\]
+Thus the remaining terms together have modulus divided by
+\(c_N|y|^{N+1}\) at most \(324/(N(|y|-1))\le324/(32\log N)<1/2\).
+This proves \eqref{eq:near}. In particular if \(d<12000\), then
+\[
+ A^d e^{-32d\log N/N}< |Q(0)|\le A^d-1,\qquad
+ \frac{N}{\log N}<32d A^d .
+\]
+The second inequality follows from \(1-e^{-u}\le u\). By
+monotonicity of \(t-\log t\) for \(t>1\) and the estimate
+\(97000-\log(97000)>\log(32\cdot12000)+12000\log A\),
+we obtain
+\begin{equation}\label{eq:range}
+                         23<\log N<97000 .
+\end{equation}
+
+We record the digit rule for a prime \(p>5\). For \(j=\sum j_i p^i\)
+and \(q=\lfloor p/5\rfloor\),
+\begin{equation}\label{eq:lucas}
+ a_j\equiv\prod_i a_{j_i}\pmod p,\qquad a_e\equiv0\bmod p
+                 \quad(q< e<p).
+\end{equation}
+In fact a carry in adding five copies of \(j\) makes the multinomial
+divisible by \(p\) and occurs precisely when some \(j_i>q\).
+Otherwise the multinomial form of Lucas's theorem gives the product,
+or one can compare coefficients of \((X_1+\cdots+X_5)^{5j}\)
+using Frobenius.
+
+We will use the following consequence repeatedly. Write
+\(H_p=P_q\bmod p\). If \(l\ge1\), \(0\le c\le q\) and
+\[
+                  c+1/5<N/p^l<c+1 ,
+\]
+then
+\begin{equation}\label{eq:shift}
+ P_N(x)\equiv P_c(x)^{p^l} H_p(x)^{1+p+\cdots+p^{l-1}}\pmod p .
+\end{equation}
+Indeed the largest lower block of \(l\) digits at most \(q\)
+is \(q(p^l-1)/(p-1)\le(p^l-1)/5\), so every nonvanishing lower
+block is included even for leading digit \(c\).

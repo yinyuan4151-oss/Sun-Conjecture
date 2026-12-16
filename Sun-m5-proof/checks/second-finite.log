@@ -1,0 +1,13 @@
+Prepared 500 primes through 3623 7.9
+Prepared 1000 primes through 10709 10.3
+Prepared 1500 primes through 25447 17.4
+Prepared 2000 primes through 53087 37.7
+Prepared 2500 primes through 105649 85.4
+Primes satisfying (2.3): 2804 with factorizations: 423
+Through 1000030. Odd cycles 7432, individual checks 417182, remaining 493.
+Through 10000023. Odd cycles 31170, individual checks 581500, remaining 493.
+Through 100002008. Odd cycles 97385, individual checks 736817, remaining 493.
+Through 1000003191. Odd cycles 288738, individual checks 837870, remaining 493.
+Odd cycles: 9998947479 indices in 873894 intervals. Individual polygons: 1052027. Left for full-degree reductions: 493.
+Full-degree reductions: 493
+Verified all 1 <= N <= 10000000000 by a second computation.

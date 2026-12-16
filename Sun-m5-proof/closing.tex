@@ -1,0 +1,122 @@
+\section{Conclusion and verification files}\label{sec:end}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Section~\ref{sec:finite} treats \(1\le N\le10^{10}\).
+Otherwise, if \(P_N\) were reducible, Section~\ref{sec:det}
+would give a monic irreducible factor \(Q\) of \(F_N\) with
+\(0<d<12000\). For its reciprocal \(g\),
+Proposition~\ref{prop:traces} gives
+\[
+ [x^j]\log g=-S_j/j=-\lambda T_j/j
+          =\lambda [x^j]\log P_N\qquad (1\le j\le3125)
+\]
+with \(\lambda=0\) or 1. Exponentiating gives
+\(g\equiv P_N^\lambda\bmod x^{3126}\). Since \(12000<5^6\),
+this contradicts Proposition~\ref{prop:local}.
+\end{proof}
+
+\subsection*{How to check the computations}
+
+The verification archive contains the \LaTeX{} source, programs,
+finite-field tables and logs. We used Python 3.12, python-flint
+0.9.0 and a C++17 compiler. The command
+\texttt{python3 -B run\_checks.py} runs the proof computations
+with the supplied tables. Its main steps are
+\begin{quote}\small
+\begin{verbatim}
+python3 -B verify.py 10000000000
+python3 -B det_check.py
+python3 -B audit_data.py
+python3 -B trace_check.py 23 97000 --audit
+c++ -O3 -std=c++17 intervals.cpp -o intervals
+python3 -B intervals.py | ./intervals
+\end{verbatim}
+\end{quote}
+The grid computation examines \(92\,042\,000\) cells in total.
+The lattice audit also substitutes the reduced basis back into
+every selected congruence and checks its index. The data audit
+compares all scaled logarithms with integer series bounds and
+repeats the rank tests visible in the first 32 columns.
+
+The commands can also be run individually. In particular,
+\texttt{trace\_check.py} accepts any integer endpoints to check a
+subinterval. LLL determines only which basis to try. If a different
+implementation produces a different basis, the same integer test
+must still pass for the interval to be certified. In this run,
+\(L=4,5,6\) worked on \(84\,682,\ 12\,262,\ 33\) intervals
+respectively. No unit interval required subdivision.
+
+\subsection*{Cross-checks of the calculations}
+
+A separate implementation in \texttt{second\_finite.py} and
+\texttt{second\_finite.cpp} computes \(G\) by differencing
+\(a_{p+j}/a_p\) and \(a_j\) modulo \(p^2\), then dividing by \(p\).
+For the interval test it joins two primes when their sets
+\(\mathcal A_p\) are disjoint, checking this by merging progressions.
+The graph would be two-colorable by the factor missing the last
+edge. An odd cycle suffices to rule this out. This check covered
+\(9\,998\,947\,479\) indices in \(873\,894\) intervals. For individual
+indices it reconstructed the polygons from the two floor functions
+in \eqref{eq:valsecond}, working from right to left. This covered
+\(1\,052\,027\) more indices. Full-degree reductions handled the
+remaining \(493\) nonlinear cases.
+
+\clearpage
+\subsection*{Reconstructing the finite-field computation}
+
+The table is an intermediate computation. It can be produced
+from scratch by running
+\begin{quote}\small
+\begin{verbatim}
+python3 -B prime_table.py primes-all.jsonl 7 58000
+\end{verbatim}
+\end{quote}
+in a fresh directory containing the scripts. The supplied files
+are disjoint pieces of this same table. For a second construction
+and a record-by-record comparison with the supplied data, run
+\begin{quote}\small
+\begin{verbatim}
+python3 -B recheck.py independent.jsonl 58000
+python3 -B recheck.py --compare 58000 independent.jsonl
+\end{verbatim}
+\end{quote}
+Alternatively \texttt{python3 -B run\_checks.py --rebuild --jobs 4}
+uses four processes to reconstruct the table in a temporary
+directory, compares it with the supplied data and runs the other
+proof checks.
+
+The second construction uses factorials modulo \(p\) directly
+and verifies the product and irreducibility of the factors.
+For a monic degree-\(b\) polynomial \(f\) its irreducibility
+test checks \(x^{p^b}=x\bmod f\) and
+\(\gcd(f,x^{p^{b/q}}-x)=1\) for every prime \(q\mid b\).
+This suffices because \(x^{p^b}-x\) is the product of all monic
+irreducibles with degree dividing \(b\), each once. It checks
+each trace series by multiplication. For the shifted ranks it
+computes \([x^c]H_p\sum_{i\ge0}([x^{i+k}]V_j)x^i\),
+which equals \([x^{c+k}]P_c V_j\). Factor order does not matter,
+since the reduced row echelon form, ranks and maximum degrees
+are canonical.
+
+\paragraph{A second lattice check.}
+The program \texttt{dual\_check.py} uses four linear forms instead
+of \eqref{eq:cofactor}. For each interval it finds four independent
+integer rows \(b\) orthogonal modulo each selected prime to the
+allowed residues of \((W_2,\ldots,W_5)\). It checks
+\[
+ 4000D_0\sum_{j=2}^5 |b_j| A^j<\prod_{p\ \mathrm{selected}}p .
+\]
+Each form is therefore zero on the integer vector. This gives
+\(W_2=\cdots=W_5=0\). Products for ranks at most 5, 6 and 7 then
+give the vanishing through indices 6, 7 and 32 respectively.
+The program \texttt{audit\_grid.py} also repeats the real-interval
+calculation in reverse order and checks each minimum directly.
+
+\paragraph{Further checks.}
+Another calculation, \texttt{audit\_det.py}, checks the prime-weight integral
+in Section~3.7 by a lower sum on a uniform mesh. The program
+\texttt{audit\_local.py} tests the conclusions
+of Section~\ref{sec:local} on examples by directly lifting factors
+of the monic reciprocal modulo powers of 5. These tests are
+supplementary. The proof uses the symbolic estimates, with no
+extrapolation from the examples.

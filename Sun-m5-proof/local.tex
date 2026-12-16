@@ -1,0 +1,258 @@
+\section{The final obstruction at 5}\label{sec:local}
+
+Put \(K=5^5=3125,\ H=5K=15625,\ k=K/5=625\).
+Write \(s(j)\) for the base-five digit sum and \(v=v_5\), with
+\(v(5)=1,\ v(0)=+\infty\). All factors in this section have constant
+term 1, and \([x^j]F\) is abbreviated to \(F_j\) when unambiguous.
+
+\begin{proposition}\label{prop:local}
+For \(N\ge H\), no factor \(g\in\mathbb Q_5[x]\) of \(P_N\)
+with \(g(0)=1\) and \(0<\deg g<H\) satisfies
+\[
+           g\equiv1\quad\text{or}\quad g\equiv P_N
+                                     \pmod{x^{K+1}} .
+\]
+\end{proposition}
+
+We will use the largest place selected by a factor in the Newton
+polygon. The only cancellation on an edge that requires extra
+work will be at the digit 3 and the place \(K\).
+
+\subsection{The edges of the Newton polygon}
+
+Legendre's formula and cancellation of factors of 5 give
+\begin{equation}\label{eq:digits}
+ v(a_j)=s(j),\qquad a_j/5^{s(j)}\equiv(-1)^j\pmod5 .
+\end{equation}
+Indeed the unit of \(j!\) modulo 5 is \((-1)^{v(j!)}\) times the
+product of the digit factorials. In \(a_j\) the digit factorials
+cancel modulo 5 by Fermat's theorem, and \(s(j)\equiv j\bmod 4\).
+
+At a nonzero digit \(m\) of \(N\) at \(h=5^a\), write
+\(N=(M+m)h+r\), \(5\mid M,\ 0\le r<h\).
+The lower polygon of \((j,s(j))\) joins the successive truncations
+of \(N\) obtained by inserting its digits starting from the left.
+The edge from \(Mh\) to \((M+m)h\) has slope \(1/h\), since
+\(s((M+i)h+j)=s(M)+i+s(j)\) for \(0\le i\le m,\ 0\le j<h\),
+and \(s(j)\ge j/h\). The slopes strictly increase.
+Thus there are \(mh\) reciprocal roots \(\alpha\) with
+\(v(\alpha)=1/h\). Call these the group at \(h\).
+Every factor over \(\mathbb Q_5\) selects a multiple of \(h\) of
+them, by the denominator of the valuation. A selection means
+the product of the corresponding \(1-\alpha x\).
+
+The polynomial on this edge in \(Y=5x^h\) is
+\(E_m(Y)=\sum_{i=0}^m(-Y)^i\) modulo 5 by \eqref{eq:digits}.
+In more detail, substitute \(x\mapsto 5^{-1/h}x\) in \(P_N\)
+and divide by the coefficient of \(x^{Mh}\). Reduction at the
+maximal ideal gives \(x^{Mh}E_m(x^h)\). Groups at larger places
+contribute just a monomial up to a scalar, and groups at smaller
+places contribute 1. For a selection over \(\mathbb Q_5\) at \(h\)
+the coefficients of index \(i\) have valuation at least \(i/h\).
+Only multiples of \(h\) survive this scaling, so its reduction is a
+divisor of \(E_m\) over \(\mathbb F_5\), with degree equal to the
+number selected divided by \(h\).
+
+Consequently if \(U\) is a nonempty selection from one or more groups
+and \(h\) is its largest place, then
+\begin{equation}\label{eq:edge}
+ v(U_h)=1,\quad\text{except when }\
+ m=3\ \text{and the selection at }h\text{ has reduction }1+Y^2.
+\end{equation}
+In the exception \(v(U_{2h})=2\). Indeed \(E_1=1-Y\),
+\(E_2\) is irreducible, \(E_3=(1-Y)(1+Y^2)\) has roots \(1,2,3\),
+and \(E_4=(1+Y)^4\) modulo 5. The only nonconstant divisor
+with constant term 1 and zero linear coefficient is
+\((1-Y/2)(1-Y/3)=1+Y^2\).
+
+\subsection{Separating the large places}\label{sec:tail}
+
+Write \(N=L+R,\ H\mid L,\ 0\le R<H,\ b=v(L)\ge6\).
+Let \(C\) be the product of all groups below \(H\), and
+\(D=P_N/C\). Then \(\deg C=R\). We prove the approximation
+\begin{equation}\label{eq:C}
+ v\left(C_j-\frac{a_{L+j}}{a_L}\right)\ge s(j)+4(b-5)
+                    \qquad(0\le j\le R).
+\end{equation}
+It will imply that the small coefficients of \(D\) are highly
+divisible by 5.
+
+Divide by the term at \(L\) to write
+\[
+ P_N/(a_L x^L)=B(x)+V(x),\quad
+ B=\sum_{j=0}^R (a_{L+j}/a_L)x^j,\qquad
+ V=\sum_{i=1}^L(a_{L-i}/a_L)x^{-i}.
+\]
+Use the weight \(w(j)=j-4\sum_{\nu=1}^5\lfloor j/5^\nu\rfloor\)
+for \(j\ge0\). It equals \(s(j)\) for \(j<H\), is at least \(j/K\),
+and satisfies \(w(i+j)\le w(i)+w(j)\).
+Call a series integral for this weight if its coefficients at
+\(j\) have valuation at least \(w(j)\). Such series are closed under
+products and, for constant term 1, inversion.
+
+Write \(\Pi_+\) for projection onto strictly positive powers.
+If \(F\) is integral for the weight, then \(\Pi_+(VF)\)
+gains \(4(b-5)\) in valuation above the weight. Indeed
+\[
+ v(V_{-i})=s(L-i)-s(L)\ge
+ -i+4\sum_{\nu=1}^b\lceil i/5^\nu\rceil .
+\]
+Adding \(w(j+i)\) gives at least \(w(j)+4(b-5)\) by
+\(\lfloor(j+i)/5^\nu\rfloor\le
+\lfloor j/5^\nu\rfloor+\lceil i/5^\nu\rceil\).
+
+For polynomials \(Z\) integral for the weight, of degree at most
+\(R\) and constant term 1, iterate
+\[
+                         Z\longmapsto B+Z\Pi_+(V/Z).
+\]
+The degree stays at most \(R\), since
+\(Z\Pi_+(V/Z)=V-Z(1-\Pi_+)(V/Z)\).
+Also \(v(B_j)=s(j)\). If two such polynomials differ by at least
+\(t\) above the weight, so do their inverses. The preceding gain
+shows that the images differ by at least \(t+4(b-5)\) above the
+weight. Starting at \(B\), we obtain a limit \(Z\) satisfying
+\eqref{eq:C} in place of \(C\).
+The fixed point equation gives \(\Pi_+((B+V)/Z)=0\), so \(Z\)
+divides \(P_N\) with quotient of degree at most \(L\). Thus it has
+degree \(R\). Its reciprocal roots all have valuation at least
+\(1/K\) by the weight bound, so \(Z=C\).
+
+For \(1\le j\le R,\ 5^u\le j<5^{u+1}\), cancellation gives
+\begin{equation}\label{eq:shift5}
+ \frac{a_{L+j}}{a_L a_j}
+ =\frac{\prod_{1\le i\le5j,\ 5\nmid i}(1+5L/i)}
+             {\prod_{i=1}^j(1+L/i)^4}
+ \equiv1\pmod{5^{b-u}} .
+\end{equation}
+For \(j=5^u\) the difference from 1 has valuation exactly \(b-u\),
+since only \(i=j\) in the denominator gives a term at that order,
+with coefficient \(-4\). From \eqref{eq:C} and \(D=1+(P_N-C)/C\),
+\begin{equation}\label{eq:tail}
+ \begin{split}
+ v(D_j)&\ge s(j)+\min(b-u,4(b-5))\quad(1\le j\le R),\\
+ v(D_K)&=1+b-5 \qquad\qquad\qquad\quad\ (R\ge K).
+ \end{split}
+\end{equation}
+For the equality, all indices from 1 to \(K-1\) have
+\(u\le4\), hence a strictly larger gain in \(P_N-C\).
+The first inequality also holds for \(1/D\), by expanding the
+reciprocal and using subadditivity of \(s\). In particular \(v(D_j)\ge s(j)+1\) through \(R\)
+and \(v(D_k)\ge3\) when \(R\ge k\).
+
+\subsection{The exceptional pair at \(K\)}\label{sec:pair}
+
+Suppose \(R=3K+r,\ 0\le r<K\). Let \(G\) be the selection at \(K\)
+with edge polynomial \(1+Y^2\). We need only the following facts.
+\begin{equation}\label{eq:pair}
+ \begin{array}{ll}
+ r< k: & v(G_k)=1,\\
+ r\ge k: & v(G_k)=2,\qquad v(G_j)\ge s(j)+1\quad(1\le j\le r).
+ \end{array}
+\end{equation}
+We include the details of the lifting because the cancellation
+of the linear coefficient on this edge is important.
+
+Put \(X_j=5^{s(j)}x^j\) for \(0\le j<K\), \(Y=5x^K\).
+By \eqref{eq:C} we can write
+\[
+ C=\sum_{j=0}^{K-1} X_j F_j(Y),\qquad
+ \deg F_j\le 3-\mathbf1_{j>r},\qquad F_j\in\mathbb Z_5[Y].
+\]
+In fact \(F_j\equiv(-1)^j E_{3-\mathbf1_{j>r}}\bmod5\).
+For a product of \(X_{j_i}\) with \(\sum j_i=tK+j,\ 0\le j<K\),
+the coefficient of \(Y^t X_j\) is
+\(5^{\sum_i s(j_i)-t-s(j)}\), divisible by \(5^{4t}\).
+Indeed, carrying the digits only up to the place \(K/5\) leaves
+at least \(5t+s(j)\) digits counted with multiplicity. Each carry
+into a place at or below \(K/5\) costs a further factor \(5^4\).
+
+Consider the factorization
+\begin{equation}\label{eq:weighted}
+ C=\left(1+\sum_{j=1}^r e_j X_j\right)
+       \prod_{w=1}^3\left(1+d_wY+\sum_{j=1}^{K-1}b_{w,j}X_j\right)
+\end{equation}
+with integral 5-adic unknowns and \(d_w\equiv-1/w\bmod5\).
+Equate the coefficients of \(X_j Y^i\) as polynomial equations
+in the unknowns. Modulo 5, the equation at \(j=0\) is
+\(E_3=\prod_w(1+d_wY)\), with invertible Jacobian in the three
+nonconstant coefficients, by the distinct roots.
+For \(j>0\) all contributions involving a carry are zero modulo 5.
+The new unknowns at \(j\) have coefficient polynomials
+\[
+ \prod_{v\ne w}(1-Y/v)\quad(w=1,2,3),\qquad
+                    E_3(Y)\quad\text{if }j\le r .
+\]
+These form a basis of the required polynomials by evaluation at
+the three roots and comparison of degrees. All other terms use
+previous indices only. Thus the system is solvable modulo 5 with
+invertible block triangular Jacobian, so Hensel's lemma gives
+\eqref{eq:weighted}. Each of the three factors has degree \(K\)
+and Eisenstein reciprocal. Their edge roots distinguish them,
+and \(G\) is the product of the ones for \(w=2,3\).
+For \(1\le j\le r\) we have \(b_{w,j}\equiv0\bmod5\) by induction,
+since \(F_j\equiv(-1)^j E_3\). This gives the lower bound for
+\(G_j\) in \eqref{eq:pair}.
+
+At \(j=k\), a sum of two or more smaller positive indices giving
+\(k\) must have a carry. Thus, with \(e_k=0\) if \(r<k\),
+\begin{align*}
+ F_0&\equiv\prod_w(1+d_wY)\pmod{25},\\
+ F_k&\equiv e_k F_0+\sum_w b_{w,k}\prod_{v\ne w}(1+d_vY)\pmod{25}.
+\end{align*}
+If \(r<k\), evaluate the second equation modulo 5 at \(2,3\)
+using \(F_k\equiv-E_2\). This gives \(b_{2,k}\equiv4\) and
+\(b_{3,k}\equiv3\). Hence \(G_k/5\equiv4+3\ne0\bmod5\).
+
+If \(r\ge k\), apply the product in \eqref{eq:shift5} with
+\(L+iK\) in place of \(L\) at index \(k\), for \(0\le i\le3\).
+The ratio is \(1+5i\bmod25\), since \(K=5k,\ 5K\mid L\)
+and the term from the last denominator is \(-4(L+iK)/k\).
+Together with \eqref{eq:C}, this gives
+\[
+                 F_k\equiv(a_k/5)(F_0+5Y F_0')\pmod{25}.
+\]
+Evaluate at \(Y=-1/d_w\). The other two factors are units, and
+we obtain \(b_{w,k}\equiv-a_k\equiv5\bmod25\).
+Therefore \(G_k/5\equiv10\bmod25\), proving \eqref{eq:pair}.
+
+\subsection{Excluding a gap in the coefficients}\label{sec:assembly}
+
+A factor \(g\) as in the proposition takes no roots from groups
+at or above \(H\), since each nonempty selection would already have
+degree at least \(H\). Thus \(g\mid C\).
+If \(g\equiv1\), put \(B=g\), and if \(g\equiv P_N\), put \(B=P_N/g\),
+with congruences modulo \(x^{K+1}\). In either case
+\[
+        B=U D^\epsilon\equiv1\pmod{x^{K+1}},\qquad
+        U\mid C,\quad \epsilon=0\ \text{or}\ 1
+\]
+with \(B\) nonconstant. If \(U=1\), then \(g=C\equiv P_N\) and
+\(R\ge K\) since \(a_K\ne0\). But \(B=D\) contradicts
+\eqref{eq:tail} at index \(K\).
+
+Otherwise let \(h\) be the largest place selected by \(U\).
+Then \(h\le K,\ h\le R\). Since \(U\equiv D^{-\epsilon}\),
+we have \(v(U_h)\ge2\) by \eqref{eq:tail}.
+By \eqref{eq:edge} the digit is 3 and we have the exceptional
+pair. If \(h<K\), then \(2h\le K\) and \(2h\le R\), so
+\(v(U_{2h})\ge s(2h)+1=3\), contradicting \eqref{eq:edge}.
+
+It remains that \(h=K\). Write \(U=G J\) with \(G\) as in
+\eqref{eq:pair}. Then \(\deg J\le r\) and
+\[
+                  J\equiv G^{-1}D^{-\epsilon}\pmod{x^{K+1}} .
+\]
+If \(r<k\), the coefficient at \(k\) on the right has valuation 1,
+since every positive-degree coefficient is divisible by 5 and \(v(D_k)\ge3\).
+This is impossible by the degree of \(J\).
+If \(r\ge k\), the same coefficient has valuation 2, since
+all positive-degree coefficients through \(k\) of \(G,D\) are now
+divisible by 25. Moreover \(v(J_j)\ge s(j)+1\) through \(r\)
+for \(j\ge1\), by subadditivity of \(s\).
+Thus \(\deg J\ge k\), so it must select at \(k\), as the
+groups strictly below \(k\) have total size at most \(k-1\).
+Applying \eqref{eq:edge} to \(J\) forces the exceptional pair
+again. In particular \(r\ge3k\) and \(v(J_{2k})=2\), contradicting
+the lower bound 3. This proves Proposition~\ref{prop:local}.
+\hfill\(\square\)

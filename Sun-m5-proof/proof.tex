@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{booktabs,enumitem,titlesec,fancyhdr,xcolor}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{17314B}
+\definecolor{sea}{HTML}{08665F}
+\definecolor{fog}{HTML}{556572}
+\hypersetup{pdftitle={Irreducibility of the sections of the quintic multinomial series},
+ pdfsubject={A computer-assisted proof of Sun's conjecture for five equal parts}}
+\DeclareMathOperator{\Res}{Res}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.55em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}[\enspace]
+\titlespacing*{\paragraph}{0pt}{1.2ex}{0pt}
+\setlist{leftmargin=1.8em,topsep=.3em,itemsep=.18em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{.18em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\setcounter{tocdepth}{1}
+\widowpenalty=10000
+\clubpenalty=10000
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\color{fog}\textsc{Sun's conjecture for five equal parts}}
+\fancyhead[R]{\small\color{fog}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\fancyfoot[C]{\small\color{fog}\thepage}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\color{sea}\sffamily\bfseries NUMBER THEORY\quad / \quad COMPUTER-ASSISTED PROOF\par}
+\vspace{0.75em}
+{\noindent\LARGE\bfseries\color{ink} Irreducibility of the sections of the\\[2pt]
+quintic multinomial series\par}
+\vspace{.8em}
+{\color{sea}\hrule height .8pt}
+\vspace{.9em}
+\noindent
+We treat the case of five equal parts in a conjecture of
+Zhi-Wei Sun \cite{Sun}. Write
+\[
+ a_j=\frac{(5j)!}{(j!)^5},\qquad A=5^5=3125,\qquad
+ P_N(x)=\sum_{j=0}^{N}a_jx^j .
+\]
+\begin{theorem}\label{thm:main}
+For every integer \(N\ge1\), \(P_N\) is irreducible over \(\mathbb Q\).
+\end{theorem}
+
+\noindent\textbf{Proof strategy.}
+Work with the monic reciprocal \(F_N(z)=z^N P_N(1/z)\).
+If it is reducible, Gauss's lemma supplies a monic irreducible
+\(Q\in\mathbb Z[z]\) of degree \(1\le d\le N/2\).
+Its reciprocal \(g=x^dQ(1/x)\) has constant coefficient 1.
+We use the following reductions.
+\begin{enumerate}
+\item For \(N\le10^{10}\) we check the possible factor degrees
+by Newton polygons and reductions modulo primes. Three primes
+at a time usually exclude an entire interval of indices.
+\item For larger \(N\), a differential equation and an integer
+determinant give \(d<12000\). An elementary estimate on the
+moduli of the roots then gives \(23<\log N<97000\).
+\item Over that bounded interval of \(\log N\), a second finite
+calculation forces the first 3125 power sums of \(Q\) to be
+either all zero or equal to the corresponding sums for \(F_N\).
+\item Either alternative gives a factor with constant term 1 and zero coefficients
+at indices 1 through 3125.
+The Newton polygon at 5 and a lifting argument exclude this gap.
+\end{enumerate}
+Each computational step uses exact integers or outward bounds on
+logarithms. The verification files accompanying this proof include
+the source to regenerate the finite-field tables.
+All logarithms are natural unless a base is indicated.
+\tableofcontents
+\clearpage
+
+\input{basic}
+\input{finite}
+\input{determinant}
+\input{moments}
+\input{local}
+\input{closing}
+\begin{thebibliography}{9}
+\bibitem{Sun}
+Z.-W. Sun, comment of March 23, 2013, in
+\href{https://oeis.org/A000984}{OEIS A000984}, on the family
+\(\sum_{k=0}^n (mk)!x^k/(k!)^m\).
+\bibitem{BT}
+C. Brav and H. Thomas,
+\href{https://arxiv.org/pdf/1210.0523}{Thin monodromy in \(\operatorname{Sp}(4)\)},
+Section 1, arXiv:1210.0523.
+\bibitem{LP}
+J. D. Lichtman and C. Pomerance,
+\href{https://arxiv.org/pdf/1705.02442}{Numbers free of large primes, explicitly},
+Proposition 2.1, arXiv:1705.02442.
+\bibitem{BKLNW}
+S. Broadbent, H. Kadiri, A. Lumley, N. Ng and K. Wilk,
+\href{https://arxiv.org/pdf/2002.11068}{Sharper bounds for the Chebyshev function \(\theta(x)\)},
+Theorem 1 and Table 14, arXiv:2002.11068.
+\end{thebibliography}
+\end{document}

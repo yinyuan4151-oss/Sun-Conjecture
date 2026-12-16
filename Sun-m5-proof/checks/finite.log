@@ -1,0 +1,13 @@
+covered through 10 elapsed 0.0
+covered through 100 elapsed 0.0
+covered through 1000 elapsed 2.0
+covered through 10000 elapsed 3.3
+covered through 100000 elapsed 8.0
+covered through 1000000 elapsed 50.5
+covered through 10000000 elapsed 97.4
+covered through 100000000 elapsed 109.7
+covered through 1000000000 elapsed 132.6
+Verified all 1 <= N <= 10000000000.
+Linear: 1. Single-digit test: 493. Two-digit test: 585765.
+Three-prime test: 9999413741 indices in 2443262 intervals.
+Elapsed: 227.4 seconds.

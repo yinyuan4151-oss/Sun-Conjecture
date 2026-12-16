@@ -1,0 +1,233 @@
+\section{Power sums of a bounded-degree factor}\label{sec:traces}
+
+By Sections~\ref{sec:basic}--\ref{sec:det} the remaining range is
+\[
+ 23<\log N<97000,\qquad d<D_0=12000,\qquad N>10^{10}.
+\]
+Let \(S_j\) and \(T_j\) be the sums of \(j\)-th powers of the roots
+of \(Q\) and \(F_N\) respectively. These are rational integers.
+We prove the following by a finite calculation.
+\begin{proposition}\label{prop:traces}
+For some \(\lambda\in\{0,1\}\),
+\(S_j=\lambda T_j\) for \(1\le j\le3125\).
+\end{proposition}
+
+\subsection{The small integer vector}
+
+For \(j\le N\), \(T_j=-[x^j]\theta\log P_N\) is independent of
+the truncation length once it includes \(j\).
+In particular \(T_1=-120\) and \(|T_j|\le A^j\).
+To check the last bound, put \(C(t)=\sum_{i\ge0} c_i t^i\)
+with \(c_i\) as in Section~\ref{sec:basic}.
+The series \(1-1/C=\sum_{i\ge1}b_i t^i\) has nonnegative
+coefficients. Indeed
+\(b_n=c_n-\sum_{i<n,\ i\ge1}b_i c_{n-i}\ge0\)
+by induction using the increasing ratios \(c_n/c_{n-1}\).
+More explicitly, for \(n\ge2\) the sum is bounded above by
+\((c_n/c_{n-1})\sum_{i=1}^{n-1} b_i c_{n-1-i}=c_n\).
+Thus \(\log C\) has nonnegative coefficients. Since
+\((1-t)C=1-\sum_{i\ge1}(c_{i-1}-c_i)t^i\), they are bounded
+above by those of \(-\log(1-t)\). This proves the assertion.
+
+By \eqref{eq:radius}, \(|S_j|\le d A^j\). Introduce
+\begin{equation}\label{eq:W}
+ W_j=120 S_j+S_1 T_j,\qquad W_1=0,\qquad
+ |W_j|\le 4000 D_0 A^j \quad(1\le j\le3125).
+\end{equation}
+It is important to remove the common direction \(T_j\), which
+itself obeys every modular restriction used below.
+
+For a monic polynomial \(f\) over \(\mathbb F_p\), its trace row
+is the list of its power sums, starting at index 1. They are
+the coefficients of
+\[
+          -\frac{(f^*)'}{f^*},\qquad f^*(x)=x^{\deg f}f(1/x),
+\]
+starting at degree 0. Call a pair \((p,c)\) available at
+\(y=\log N\) if \(p>5\) is prime, \(0\le c<\lfloor p/5\rfloor\),
+and some integer \(l\ge1\) satisfies
+\begin{equation}\label{eq:available}
+         l\log p+\log(c+1/5)< y<l\log p+\log(c+1).
+\end{equation}
+For fixed \(p\) these intervals are disjoint as \(l,c\) vary.
+By \eqref{eq:shift} and unique factorization, \(W\bmod p\)
+is a linear combination of trace rows from the distinct irreducible
+factors of \(H_p^*\) and \(P_c^*\). Here \(H_p^*,P_c^*\)
+are monic, since \(H_p(0)=P_c(0)=1\), and a root at 0
+contributes no positive power sums.
+
+\subsection{First 32 entries by lattices}\label{sec:lll}
+
+Use only \(p\le20000,\ c=0\) at first.
+If \(H_p^*\) has \(r\le12\) distinct irreducible factors, form
+their \(r\) trace rows through column 32 and reduce the rows over
+\(\mathbb F_p\). Keep this prime only when the first \(r\) columns
+are the identity matrix in the resulting row basis.
+The row space condition and \(W_1=0\) mean that
+\((W_2,\ldots,W_{L+1})\bmod p\) belongs to the span of the last
+\(r-1\) rows, after deleting column 1 and truncating.
+For \(r\le L\) this prescribes each coordinate from the \(r\)-th
+onward in terms of the first \(r-1\) coordinates.
+
+For every interval \([i,i+1]\), \(23\le i<97000\), use only
+primes for which \eqref{eq:available} holds throughout that interval.
+For a chosen subset of these primes, all with \(r\le L\), the legal
+vectors of length \(L\) form a lattice. To construct a triangular
+row basis, process the coordinates \(j=1,\ldots,L\) in order.
+In column \(j\), the diagonal entry is the product of the primes
+with \(r\le j\). For rows above it take the prescribed residues
+by the Chinese remainder theorem, and below it use zero. Explicitly,
+if \(U_p\) is the matrix of the \(r-1\) remaining trace rows and
+\(u\) a row being constructed, the prescription for \(r\le j\) is
+\[
+                  u_j\equiv\sum_{i=1}^{r-1}u_i(U_p)_{ij}\pmod p.
+\]
+On the diagonal and below, its right side is zero. As each successive
+coordinate is prescribed modulo precisely the diagonal entry, the
+rows form a full basis by elimination in increasing coordinate order.
+Now scale column \(j\) by \(A^{L-j}\). Every entry of the scaled
+candidate vector has modulus at most \(M=4000 D_0 A^{L+1}\).
+
+The program uses LLL to find another row basis \(E\) and checks the
+integer transformation and determinant. With \(b_i\) the row
+1-norms of \(E\), it checks
+\begin{equation}\label{eq:cofactor}
+                L M\frac{\prod_i b_i}{\min_i b_i}<|\det E| .
+\end{equation}
+Every cofactor of \(E\) has modulus at most the product in this
+bound divided by the smallest row norm. By the adjugate formula
+all integer coordinates of the candidate relative to \(E\)
+then have modulus less than 1. Hence
+\(W_1,\ldots,W_{L+1}\) are zero. Any heuristic score or
+floating-point arithmetic used to find suitable primes and a
+basis is immaterial to this integer test.
+
+Whenever the first \(j\) entries are known to vanish, primes
+with \(r\le j\) in this interval force every entry to vanish
+modulo \(p\) because the initial trace columns have full rank.
+If the sum of their logarithms exceeds
+\(\log(4000D_0 A^{j+1})\), \eqref{eq:W} forces \(W_{j+1}=0\)
+over the integers. Repeating this through column 32 succeeds
+on all the intervals. The file \texttt{trace\_check.py} implements
+these tests. The lattice verification
+covers \(96\,977\) unit intervals.
+
+\subsection{Extending the trace identities}\label{sec:extend}
+
+We next allow \(c>0\). The table builder \texttt{prime\_table.py}
+factors \(H_p^*\) over \(\mathbb F_p\) and checks the product,
+using the finite-field algorithms in FLINT. For each available
+\((p,c)\) to be used, we need only the following rank criterion.
+With \(r\) the number of distinct factors of \(H_p^*\),
+let \(V_i(x)\) be their trace generating functions, starting
+at degree 0 as above. A sufficient condition to use \(p\)
+once the first \(j\) entries vanish is
+\begin{equation}\label{eq:rank}
+ c+r+1\le j,\qquad
+ \operatorname{rank}_{\mathbb F_p}
+ \left([x^{c+k}]P_c(x)V_i(x)\right)_
+ {1\le i\le r,\,0\le k\le r}=r.
+\end{equation}
+Indeed multiplication by \(P_c\) turns every trace series from
+a factor of \(P_c^*\) into a polynomial of degree at most \(c-1\).
+The displayed columns therefore force all coefficients of the
+\(V_i\)'s in the linear combination to vanish. The remaining
+polynomial is zero as well by its degree and its initial zeros.
+Here the conclusion concerns all subsequent entries, because
+the same linear combination of traces represents \(W\bmod p\)
+at every index. For \(c=0\) we simply use rank \(r\) through column 32,
+which is enough since \(j\ge32\).
+Only \(r\le32\) is used. For efficiency the program computes
+\(H_p V_i\) once and subtracts the terms of \(H_p-P_c\)
+affecting the requested columns. It records the values of \(c\)
+where the rank test fails and omits them. For the \(5870\)
+primes \(7\le p\le58000\), the largest \(r\) is 20.
+Checking \(1\le c\le\min(1800,\lfloor p/5\rfloor-1)\) for
+each prime gives \(9\,493\,883\) rank tests, with 590 failures.
+
+Fix a target \(j'>j\). For a family satisfying these tests
+throughout a real interval, the inequality
+\begin{equation}\label{eq:weight}
+                    \sum_p\log p>\log(4000D_0 A^{j'})
+\end{equation}
+forces \(W_1,\ldots,W_{j'}=0\) by \eqref{eq:W}.
+
+\paragraph{The multiplier.}
+After reaching \(3125\), use another family satisfying the same
+rank tests with \(j=3125\). Require also \(p>30000\) and a
+simple irreducible factor of \(H_p^*\) of degree \(b\) with
+\begin{equation}\label{eq:simple}
+                       b>\max(c,1),\qquad b(p-1)>5D_0 .
+\end{equation}
+For any root of this factor the multiplicity \(\mu\) in \(Q\bmod p\)
+is at most \(d/b<(p-1)/5\), and it is neither 0 nor \(A\).
+Thus \(0\le\mu\le4\) by Lemma~\ref{lem:mult}, including the case
+when it is absent. By \eqref{eq:shift} this root has multiplicity
+\(1+p+\cdots+p^{l-1}\equiv1\bmod p\) in \(F_N\), since \(b>c\).
+By the rank test the coefficient of its trace series in \(W\)
+vanishes, hence \(120\mu+S_1\equiv0\bmod p\).
+
+More generally, for each irreducible factor of \(H_p^*\)
+of multiplicity \(e\), its multiplicity in \(Q\bmod p\)
+is congruent to \(\mu e\bmod p\). Indeed its multiplicity in
+\(F_N\) is \(e\bmod p\), and the rank test gives the same vanishing
+of the coefficient in \(W\). For \(c>0\) the rank test precludes
+a common factor of \(P_c^*\) and \(H_p^*\), as its row would be zero.
+Since \(0\le\mu e\le4\lfloor p/5\rfloor<p\), summing degrees gives
+\[
+              d\ \ge\ \mu\deg H_p^*=\mu\lfloor p/5\rfloor .
+\]
+As \(d<12000\), necessarily \(\mu=0\) or 1.
+Thus every such prime divides \(S_1(S_1+120)\).
+A total log weight above 35 forces this integer to be zero,
+since \(2\log(D_0 A+120)<35\). Together with \eqref{eq:W}
+this proves the claimed identities with \(\lambda=-S_1/120\).
+
+\subsection{Checking the real intervals}\label{sec:grid}
+
+The file \texttt{intervals.py} supplies directed bounds on logarithms
+using Arb at 100-bit precision. Specifically \(L(t)\) is the certified
+integer \(\lfloor10^{12}\log t\rfloor\). For the lower boundary
+in \eqref{eq:available} use
+\(l(L(p)+1)+L(5c+1)+1-L(5)\) in these scaled coordinates,
+and for the upper use \(lL(p)+L(c+1)\).
+Both are rounded strictly inward. The computations check that
+\(10^{12}\log p\) lies strictly between the two integer bounds. A grid cell gets a contribution only
+when its two endpoints are covered by this single band.
+For each prime use weight \(\lfloor 1000\log p\rfloor/1000\).
+The integer program \texttt{intervals.cpp} adds the weights over
+the ranges of covered cells by a difference array and takes the
+minimum. In detail, if the inward endpoints are \(a,b\) and
+the scaled cell width is \(\Delta\), the cell indices range from
+\(\lceil a/\Delta\rceil\) through \(\lfloor b/\Delta\rfloor-1\).
+Add the weight at the first index and subtract it just after
+the last, then take prefix sums. For each prime the code checks
+that the ranges it adds do not overlap and lie inside their bands.
+Processing consecutive chunks of cells limits memory use. The
+lattice calculation uses the same logarithm scale with \(c=0\)
+and sums \(L(p)\) directly.
+
+The table gives the grid parameters and minimum lower weights.
+The rows marked \(\lambda\) impose the additional multiplier conditions.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\(j\to j'\) & Range of \(\log N\)& Cell width & Max.\ \(p\)& Max.\ \(c\)& Minimum\\
+\midrule
+\(32\to200\)     & \([23,200]\) & \(1/10000\)& 20000 & 16 & 2846.838\\
+\(200\to1200\)   & \([23,200]\) & \(1/10000\)& 58000 & 165 & 11990.956\\
+\(1200\to2000\)  & \([23,200]\) & \(1/50000\)& 58000 & 1165 & 23135.599\\
+\(2000\to3125\)  & \([23,200]\) & \(1/50000\)& 58000 & 1800 & 26699.348\\
+\(\lambda\)      & \([23,200]\) & \(1/50000\)& 58000 & 1800 & 1137.254\\
+\midrule
+\(32\to200\)    & \([200,97000]\) & \(1/40\)& 20000 & 16 & 6657.025\\
+\(200\to3125\) & \([200,97000]\) & \(1/400\)& 58000 & 150 & 26813.472\\
+\(\lambda\)     & \([200,97000]\) & \(1/200\)& 58000 & 32 & 6898.632\\
+\bottomrule
+\end{tabular}
+\end{center}
+For targets \(200,1200,2000,3125\), the right sides of
+\eqref{eq:weight} are less than \(1628,9675,16113,25166\)
+respectively. Thus each row provides all the weight required.
+This proves Proposition~\ref{prop:traces}.

@@ -1,0 +1,559 @@
+\section{An upper bound on the degree of a small factor}\label{sec:det}
+
+Throughout this section \(N>10^{10}\). Suppose that \(Q\) is a monic
+irreducible factor of \(F_N=z^N P_N(1/z)\) of degree \(d\le N/2\),
+and set \(g=x^dQ(1/x)\).
+We prove
+\begin{equation}\label{eq:dmax}
+                         d<12000 .
+\end{equation}
+For many primes a fixed differential equation has a polynomial
+solution modulo the prime. After reduction, all but a bounded number
+of roots of \(Q\) are roots of that solution's reciprocal. The determinant of a matrix
+of derivatives records these congruences with multiplicities.
+
+\subsection{A preliminary reduction of the degree}
+
+Write \(\theta=x\,d/dx\) and
+\[
+ \mathcal L=\theta^4-5x\prod_{i=1}^4(5\theta+i).
+\]
+The coefficient recurrence gives
+\begin{equation}\label{eq:ode}
+ \mathcal L P_N=-5 a_N\prod_{i=1}^4(5N+i)x^{N+1}.
+\end{equation}
+For \(p>5\) put \(q=\lfloor p/5\rfloor\) and
+\(H_p=P_q\bmod p\). Thus \(\mathcal L H_p=0\bmod p\).
+
+Let the Chebyshev function be \(\vartheta(X)=\sum_{p\le X}\log p\).
+We use two rounded forms of the explicit unconditional bounds
+recorded by Lichtman and Pomerance \cite[Proposition~2.1]{LP}.
+\begin{align}
+ (1-0.0004)X<\vartheta(X)<(1+0.000001)X
+       &\qquad (X\ge 24\,900\,000),\label{eq:theta1}\\
+ (1-0.0002)X<\vartheta(X)<(1+0.000001)X
+       &\qquad (X\ge 100\,000\,000).\label{eq:theta2}
+\end{align}
+Indeed in the first range up to \(10^{19}\) one has
+\(0<X-\vartheta(X)\le1.95\sqrt X\), and in the remaining range
+the relative error is less than \(2.3\cdot10^{-8}\).
+For an alternative bound on this last range, see
+Broadbent et al.\ \cite[Theorem~1, Table~14]{BKLNW}.
+
+For every integer \(1\le m\le400\), \eqref{eq:theta1} gives a prime
+\[
+ \frac{N}{m+0.399}<p\le\frac{N}{m+0.201}.
+\]
+Writing \(N=mp+r\), we have \(p^2>5N+4\) and \(p<5r<2p-4\).
+Here \(P_N\equiv H_pP_m^p\bmod p\) by the digit rule
+\eqref{eq:lucas}, and the coefficient on the right of
+\eqref{eq:ode} has valuation exactly 1. Indeed there is one
+carry in adding five copies of \(N\), and \(p\) divides none
+of the four integers \(5N+1,\ldots,5N+4\). If \(d<p-5\), a root
+of \(P_m\bmod p\) has multiplicity at most 4 in \(g\bmod p\).
+Otherwise both \(g\) and \(P_N/g\) have multiplicity at least 5
+there. At an integral unramified lift, their derivatives through
+order 4 would all vanish modulo \(p\). This makes the left side
+of \eqref{eq:ode} vanish modulo \(p^2\), which is impossible.
+Counting the other roots, including any loss of degree of \(g\)
+modulo \(p\) (at most \(r-q\)), gives
+\[
+ d\le r+4m<\frac{0.399N}{m+0.399}+4m .
+\]
+Starting with \(d\le N/2\), this applies successively for
+\(m=1,\ldots,400\), since the preceding bound plus 5 is smaller
+than \(N/(m+0.399)\). In particular
+\begin{equation}\label{eq:ratio}
+                             d<N/1000 .
+\end{equation}
+
+Here is a second multiplicity bound that we will also use for
+much smaller primes.
+\begin{lemma}\label{lem:mult}
+At a root \(\xi\ne0,1/A\) of \(g\bmod p\), if its multiplicity
+\(b\) is less than \((p-1)/5\), it is at most 4.
+\end{lemma}
+\begin{proof}
+Take an unramified lift \(x_0\) of \(\xi\) and write
+\(P_N(x_0+y)=\sum c_j y^j\), with
+\(\mu=\min_{0\le j\le4}v_p(c_j)\).
+The leading differential coefficient \(x_0^4(1-Ax_0)\)
+is a unit. Equation \eqref{eq:ode} shows that the valuation of
+its right-hand coefficient is at least \(\mu\).
+Successive differentiations now give
+\(v_p(j!c_j)\ge\mu\) for all \(j\), since the right side and all
+its derivatives have this divisibility.
+The \(b\) roots of the factor reducing to \(\xi\) have
+\(v_p(x-x_0)\ge1/b\). Indeed, Hensel factorization of the monic
+reciprocal separates these \(b\) roots, and after translation
+its corresponding monic factor reduces to a pure power.
+Inversion of units preserves the bound.
+For \(j\ge5\),
+\[
+ v_p(c_j)+j/b\ \ge\ \mu+j/b-j/(p-1)>\mu+4/b .
+\]
+The Newton polygon therefore allows at most four roots in this
+closed disk.
+\end{proof}
+
+\subsection{The differential system and the order of vanishing}
+
+Set \(z=1/x\). For a solution \(f\) of \(\mathcal L f=0\),
+the column \(V=(f,\theta f,\theta^2 f,\theta^3 f)^{\mathsf t}\)
+satisfies \(V'=M(z)V\), where the prime denotes \(d/dz\).
+With \(D=z(z-A)\) one has
+\begin{equation}\label{eq:system}
+ DM=-\begin{pmatrix}
+ 0&z-A&0&0\\
+ 0&0&z-A&0\\
+ 0&0&0&z-A\\
+ 120&1250&4375&6250
+ \end{pmatrix}.
+\end{equation}
+We need irreducibility of the symmetric powers of the dual system
+\(y'=-M^{\mathsf t}y\). It also follows from the known Zariski
+density for this hypergeometric equation \cite[Section~1]{BT}.
+We include a direct argument.
+
+In the coordinate \(t=Ax\) the scalar operator is
+\(\theta^4-t\prod_{i=1}^4(\theta+i/5)\).
+Its local monodromy \(U\) at 0 is unipotent and at infinity the
+eigenvalues are the four nontrivial fifth roots of unity.
+This follows from the indicial polynomials at these regular
+singular points. At \(t=1\) there are three independent analytic
+solutions. For the expansion in \(1-t\) the first three coefficients
+are free and the multiplier at index \(j\ge3\) is
+\(j(j-1)^2(j-2)\). The recurrence has fixed length and bounded
+ratios, so these series converge locally.
+The monodromy \(T\) at 1 thus fixes a hyperplane and has determinant
+1 by the product relation. It is nonidentity since \(TU\)
+has no eigenvalue 1. Write \(T=1+w\varphi\) with
+\(\varphi(w)=0\). These properties hold for the dual as well.
+
+Both \(\{U^i w\}\) and \(\{\varphi U^i\}\) span their respective
+four-dimensional spaces. Otherwise, on the quotient by the first
+span or on the annihilator of the second, \(TU\) acts unipotently.
+Adjoin all \(1+c w\varphi\), \(c\in\mathbb C\), to the group.
+This does not change its invariant subspaces on any fixed symmetric
+power, by polynomial dependence on \(c\) and the integer powers of
+\(T\). For every nonzero vector \(v\), the orbit under the enlarged
+group contains an open set. Indeed the tangent directions
+\(U^i w\,\varphi U^{-i}v\) span, since the second factor is a
+nonzero polynomial in \(i\) and deleting finitely many indices
+does not change the first span. Here both \(U^i\) and \(U^{-i}\)
+are polynomials in \(i\) by the finite binomial expansion. Applying the inverse function
+theorem to a product of four such one-parameter groups proves
+the claim. The same holds for covectors.
+If an invariant subspace in \(\operatorname{Sym}^B\) contains
+a nonzero tensor, move it so that contraction against
+\(\varphi^{\otimes B}\) is nonzero, using the open covector orbit.
+The coefficient of \(c^B\) then gives \(w^{\otimes B}\) in the
+subspace. Its orbit spans by the open vector orbit, proving
+irreducibility.
+
+\subsection{Degree restrictions at infinity}\label{sec:infinity}
+
+Consider polynomials \(P(z,Y)\) homogeneous of degree \(B=13\)
+in \(Y=(Y_0,Y_1,Y_2,Y_3)\), with \(Y'=(Y_1,Y_2,Y_3)\). Put
+\[
+ n_r=\binom{B-r+2}{2},\qquad R_s=\sum_{r=s}^B n_r=\binom{B-s+3}{3},
+ \qquad R=R_0=560 .
+\]
+There are \(n_r\) monomials having exponent \(r\) of \(Y_0\).
+We let the degrees allowed in \(z\) depend on this exponent,
+after a change of variables at infinity. Large exponents will
+give greater divisibility in the determinant and can therefore
+be allowed larger degrees.
+
+Let \(f=\sum_{n\ge0}a_nx^n\) be the full series and set
+\[
+ \Gamma(x,Y)=\sum_{l=0}^3(\theta^l f)(x)Y_l,\qquad
+ \psi(x,Y')=-\sum_{l=1}^3\frac{\theta^l f}{f}Y_l .
+\]
+Thus \(\Gamma=f(Y_0-\psi)\), with
+\(\psi\in x\mathbb Z[[x]][Y']\). For \(0\le r\le B\) choose
+\[
+ \begin{split}
+ 100(\beta_0,\ldots,\beta_{13})&=(0,51,83,107,126,143,157,169,181,191,200,209,218,226),\\
+ h_r&=\lceil\beta_r N\rceil,\qquad M_0=h_B-1 .
+ \end{split}
+\]
+These fixed rational parameters will be checked by the final inequalities.
+For \(P\) of \(z\)-degree at most \(M_0\), make the substitution
+\[
+ \widetilde P(z,Y)=P(z,Y_0+\psi(1/z,Y'),Y').
+\]
+Require the coefficient of \(Y_0^r\) in \(\widetilde P\) to have
+\(z\)-degree strictly less than \(h_r\), for every \(r\). This
+refers to a Laurent series bounded above in powers of \(z\).
+Equivalently, in the power series ring in \(x\) with polynomial
+variables \(Y\),
+\begin{equation}\label{eq:infty}
+ x^{M_0}P(1/x,Y)\in
+ \mathcal I=\big(x^{h_B-h_r}\Gamma^r:0\le r\le B\big).
+\end{equation}
+Indeed the substitution takes \(\Gamma\) to \(fY_0\), the \(h_r\)
+are nondecreasing and \(f\) is a unit.
+
+Write \(\operatorname{pol}_z\) for the terms with nonnegative
+powers of \(z\). An integral basis for these restricted inputs is
+\begin{equation}\label{eq:basis}
+ \operatorname{pol}_z\!\left(z^i \Gamma(1/z,Y)^r(Y')^\nu\right),
+ \qquad 0\le i<h_r,\quad |\nu|=B-r,\quad 0\le r\le B .
+\end{equation}
+The omitted powers stay negative after the substitution, so the
+conditions hold. The leading terms are \(z^iY_0^r(Y')^\nu\).
+The substitution preserves the leading coefficient in \(z\).
+Elimination in descending degree proves the assertion over
+\(\mathbb Z,\mathbb Z_p,\mathbb F_p\) or \(\mathbb C\).
+
+Define
+\[
+ B_s=\sum_{r=s}^B n_r\beta_r,\qquad B_0=527.26,\qquad
+ K_0=\sum_r n_r h_r,\qquad B_0N\le K_0<B_0N+R .
+\]
+Here \(K_0\) is the number of inputs in \eqref{eq:basis}. Set
+\begin{equation}\label{eq:parameters}
+ T=R+\left\lfloor\frac{K_0+R(R-1)/2}{d}\right\rfloor .
+\end{equation}
+From now on \(T\) denotes this integer. For every root \(\beta\)
+of \(Q\), which is neither 0 nor \(A\), let \(y_\beta\) solve the
+dual system with initial value \(e_0=(1,0,0,0)^{\mathsf t}\) at
+\(\beta\). We claim that taking the first \(T\) Taylor coefficients
+of \(P(z,y_\beta(z))\) at all \(\beta\) is injective on the
+\(K_0\)-dimensional space of restricted inputs.
+
+Write \(P\) as a row of \(R\) polynomials, acting on the monomials
+of degree \(B\) in the solution coordinates. Define
+\[
+ \nabla=\partial_z-\sum_l (M^{\mathsf t}Y)_l\,\partial_{Y_l},
+ \qquad \mathcal P_j=D^j\nabla^jP ,
+ \qquad \mathcal P_{j+1}=D\nabla\mathcal P_j-jD'\mathcal P_j.
+\]
+Thus \(\deg_z\mathcal P_j\le\deg_zP+j\) by \eqref{eq:system},
+and integral inputs give integral rows.
+The determinant of the rows \(\mathcal P_0,\ldots,\mathcal P_{R-1}\)
+is nonzero if \(P\ne0\). Otherwise the first dependent derivative
+over \(\mathbb C(z)\) expresses that derivative through earlier ones.
+Their span is stable under total differentiation and has dimension
+below \(R\). Choose an ordinary point away from poles of the dependence
+relation. A nonzero initial column annihilated by the earlier rows
+then gives a solution of the symmetric power system on which \(P\)
+and all its derivatives vanish there. Thus \(P\) annihilates the
+solution identically. Analytic continuation and irreducibility give
+the same for every solution, impossible.
+
+To bound the determinant's degree, write \(W_j=x^{M_0+j}\mathcal P_j\).
+The derivation \(xD\nabla\) is regular at \(x=0\), sends \(x\)
+to \(-x(1-Ax)\) and kills \(\Gamma\), by the system and its dual.
+It therefore preserves \(\mathcal I\). Since
+\[
+ W_{j+1}=xD\nabla W_j+
+             \big((M_0+j)(1-Ax)-jxD'\big)W_j ,
+\]
+all rows \(W_j\) belong to this ideal. In their determinant
+substitute \(Y_0\mapsto Y_0+\psi(x,Y')\). This is a triangular
+change of columns with determinant 1. Each column indexed by
+a monomial with exponent \(r\) of \(Y_0\) now vanishes modulo
+\(x^{h_B-h_r}\). Removing the row scalings gives the degree bound
+\[
+ RM_0+\frac{R(R-1)}2-\sum_r n_r(h_B-h_r)
+                = K_0-R+\frac{R(R-1)}2 .
+\]
+If all the required Taylor coefficients vanished, multiply on the
+right by a local fundamental matrix with one column formed of the
+monomials in \(y_\beta\). The determinant would vanish at each
+\(\beta\) to order at least \(T-R+1\). Since \(Q\) is separable
+and \(d(T-R+1)>K_0+R(R-1)/2\), this proves injectivity.
+
+\subsection{Clearing denominators}\label{sec:denom}
+
+Write \(L_m=\operatorname{lcm}(1,\ldots,m)\), \(L_0=1\), and
+\[
+ \kappa_j=\gcd(j!,L_{5j}^{15B}).
+\]
+For an integral input polynomial, its Taylor coefficient of order
+\(j\), multiplied by \(\kappa_jD(\beta)^j\), is an integral polynomial
+in \(\beta\). We prove the two denominator bounds separately.
+
+The recurrence for \(\mathcal P_j\) gives the \(j!\) bound, since
+the unscaled Taylor coefficient is
+\(\mathcal P_j(\beta,e_0)/(j!D(\beta)^j)\).
+
+For the other bound we first treat the order-\(j\) transport
+matrix of the four-dimensional system or its dual. By transport
+we mean the matrix taking a solution column at \(z\) to its
+Taylor series at \(z+s\).
+Work modulo \(\epsilon^4\) and put
+\[
+ a_n(\epsilon)=\prod_{l=1}^n
+ \frac{5\prod_{i=1}^4(5(l-1+\epsilon)+i)}{(l+\epsilon)^4},
+\quad
+ F_{ik}(x)=[\epsilon^k](\theta+\epsilon)^i
+                \sum_{n\ge0} a_n(\epsilon)x^n,\qquad 0\le i,k\le3 .
+\]
+A fundamental matrix is \(F(x)\exp(J\log x)\), with \(J\) the
+nilpotent Jordan block with ones on its superdiagonal. Indeed
+the differential equation for the series multiplied by
+\(x^\epsilon\) has residual term \(\epsilon^4 x^\epsilon\).
+Also \(F(0)=1\) as a matrix, and
+\(\det F=(1-Ax)^{-2}\) by taking the trace of the system.
+Up to degree \(j\) in \(x\), denominators of \(F\) divide
+\(L_{5j}^3\), by factoring out the integer \(a_n(0)\)
+and expanding each shifted factor through order 3.
+Those of \(F^{-1}\) divide \(L_{5j}^9\) by the adjugate formula.
+
+For transport from \(z\) to \(z+s\), set \(w=s/z\), \(x=1/z\).
+The matrix is
+\[
+ F(x/(1+w))(1+w)^{-J} F(x)^{-1}.
+\]
+For the dual use its inverse transpose. Through order \(j\) in \(w\),
+the middle factor or its inverse has denominators dividing
+\(L_{5j}^3\). For example the \(w^k\) coefficient for \(k\ge1\)
+is \((-1)^k(J/k)\prod_{i<k,\ i\ge1}(1+J/i)\) for exponent \(-J\).
+Thus the asserted denominator for the basic transport is
+\(L_{5j}^{15}\). Indeed after multiplying the \(s^j\) coefficient
+by \(D(z)^j\), it is a polynomial of degree at most \(j\) by
+the derivative recurrence. It is \(z^j(1-Ax)^j\) times the
+\(w^j\) coefficient, so only \(x\)-degrees through \(j\) are needed.
+Taking products of \(B\) transport entries and multiplying by
+a shifted monomial \((z+s)^i\) proves the \(L_{5j}^{15B}\)
+bound by the product rule for Taylor series.
+
+We shall use
+\begin{equation}\label{eq:cj}
+                         \log \kappa_j\le 12j.
+\end{equation}
+For \(1\le j\le400000\) this follows from
+\(\log j!\le j\log j-j+1+\log j\) by integral comparison.
+The case \(j=0\) is immediate. For larger \(j\) put \(C=200\ge15B,\ W=\lfloor j/C\rfloor\).
+The primes \(p>W\) in \(\kappa_j\) contribute a divisor of
+\(j!/(W!)^C\le j^C C^j\) by the multinomial theorem.
+The other primes contribute at most \(C\pi(W)\log(5j)\) to the
+logarithm, where \(\pi\) counts primes. For \(W\ge2000\),
+\(\pi(W)<3W/\log W\). Indeed \(\vartheta(l)\le(2l-1)\log 2\)
+follows by induction using the central binomial coefficients
+for \(l=2a\) and \(2a+1\), in the odd case using
+\(\binom{2a+1}{a}\le2^{2a}\).
+Separating primes at \(\sqrt W\) gives
+\(\pi(W)\le \sqrt W+2\vartheta(W)/\log W\).
+Since \(5j<1001W\), we get
+\[
+ \frac{\log \kappa_j}{j}
+ \le 3\left(1+\frac{\log1001}{\log2000}\right)
+      +\log200+\frac{200\log(400000)}{400000}<12 .
+\]
+
+\subsection{The size of a nonzero minor}
+
+The scaled Taylor coefficients are polynomials in the initial
+point. Reduce each modulo \(Q\) in the power basis \(1,z,\ldots,z^{d-1}\).
+This gives an integer matrix with \(dT\) rows and \(K_0\) columns
+in the basis \eqref{eq:basis}. It has full column rank by the
+injectivity already proved. Let \(\Delta\ne0\) be any maximal
+minor. Suppose that \(d\ge12000\). Then
+\begin{equation}\label{eq:Tbound}
+ \frac{dT}{K_0}\le 1+\frac{Rd+R(R-1)/2}{B_0N}<1.0012,\qquad
+ \frac{T}{N}<\begin{cases}
+ 0.044& (12000\le d<30000),\\
+ 0.018& (d\ge30000).
+ \end{cases}
+\end{equation}
+These follow from \eqref{eq:parameters}, \eqref{eq:ratio} and
+\(N>10^{10}\).
+
+Use the sum of absolute coefficients weighted by \(A^{\deg_z}\)
+term by term, denoting this norm by \(\|\cdot\|_A\).
+For the input \eqref{eq:basis} of \(z\)-degree \(i\),
+\(\|P\|_A\le C_N A^i\), with \(C_N=(4(3N)^4)^B\).
+Indeed in each copy of \(\Gamma\) only terms through \(i<2.26N\)
+can matter. Use \(a_k\le A^k\) and bound each Euler derivative
+factor by \((3N)^3\).
+The recurrence for \(\mathcal P_j\) and \eqref{eq:system} give
+\[
+ \|\mathcal P_{j+1}\|_A\le A(2i+5j+4B)\|\mathcal P_j\|_A\le 5AN\|\mathcal P_j\|_A
+ \qquad(0\le j<T).
+\]
+Here \(\|D\|_A=2A^2,\ \|D'\|_A=3A\), and the coefficient norm
+of each component of \(DM^{\mathsf t}Y\) is at most \(4A\).
+So the scaled Taylor polynomial has norm at most
+\(C_N A^i(5AN)^j\kappa_j/j!\).
+
+Reduction modulo \(Q\) costs a further factor of at most
+\(2^d\binom{M_0+T+d}{d}\) in bounding each ordinary coefficient.
+In fact, to divide \(z^l\) by \(Q\), the polynomial part of
+\(z^l/Q\) has coefficients which are complete homogeneous symmetric
+functions of the roots of \(Q\). Their degree-\(b\) values are
+bounded by \(\binom{b+d-1}{d-1}A^b\) by \eqref{eq:radius}.
+Multiplication by \(Q\) gives the stated bound times \(A^l\)
+for each remainder coefficient. This also holds for \(l<d\).
+The logarithm of the further factor is less than \(0.01N\), by
+\(\binom{n}{d}\le(en/d)^d\), \eqref{eq:ratio} and \eqref{eq:Tbound}.
+
+In each determinant term the mean \(\bar i\) of the column degrees satisfies
+\[
+ \frac{\bar i\log A}{N}=
+ \frac{\log A}{2K_0N}\sum_r n_r h_r(h_r-1)
+ \le \frac{\log A}{2}\left(\frac{\sum_r n_r\beta_r^2}{B_0}
+                          +\frac1N\right)<5.419 .
+\]
+The mean row order is at most \(dT(T-1)/(2K_0)\), hence below
+\(uN\) with \(u=0.0221\) or \(0.0091\) respectively in
+\eqref{eq:Tbound}. By \(j!\ge(j/e)^j\), concavity and monotonicity
+of \(j\log(5eAN/j)\) in this range, and \eqref{eq:cj}, we get
+\begin{align}
+ \frac{\log|\Delta|}{K_0 N}
+ &< 5.419+u\left(13+\log\frac{5A}{u}\right)
+       +0.01+\frac{\log(C_N K_0)}N \notag\\
+ &<\begin{cases}
+ 6.015 & (12000\le d<30000),\\
+ 5.679 & (d\ge30000).
+ \end{cases}\label{eq:detupper}
+\end{align}
+
+\subsection{Divisibility of the same minor}
+
+For \(0\le m\le99\), take primes
+\begin{equation}\label{eq:pband}
+        \frac{N}{m+1}<p\le\frac{N}{m+1/5},\qquad
+        p\nmid Q(0)Q(A).
+\end{equation}
+These bands are disjoint, and \(p>N/100\). Again the digit rule gives
+\(P_N\equiv H_p P_m^p\bmod p\).
+Over \(\mathbb Z_p\) split \(Q=Q_1 Q_2\) by Hensel's lemma,
+putting into \(Q_2\) the full multiplicities of the classes
+coming from the roots of \(z^m P_m(1/z)\bmod p\).
+The factors are coprime modulo \(p\). By \eqref{eq:ratio},
+\(d<(p-1)/5\), and Lemma~\ref{lem:mult} implies
+\(\deg Q_2\le4m\). We have \(Q_1\mid z^q H_p(1/z)\bmod p\).
+
+Form the integral polynomial
+\(\Lambda_p=z^q\sum_{i=0}^3(\theta^i P_q)(1/z)Y_i\).
+Pairing \eqref{eq:system} with its dual yields
+\begin{equation}\label{eq:ideal}
+ D\nabla\Lambda_p=q(z-A)\Lambda_p+
+             5a_qY_3\prod_{i=1}^4(5q+i).
+\end{equation}
+The first term comes from differentiating \(z^q\), the second
+from \eqref{eq:ode} at \(q\). As one of \(5q+1,\ldots,5q+4\)
+is \(p\), the derivation \(D\nabla\) preserves the ideal
+\(\mathfrak a=(p,\Lambda_p)\) in \(\mathbb Z_p[z,Y]\)
+and all its powers.
+
+The same digit rule \eqref{eq:lucas} applied to the full series
+gives \(f(x)\equiv H_p(x)f(x^p)\bmod p\). Since \(\theta\) kills
+\(f(x^p)\) in characteristic \(p\), we have
+\[
+ \Gamma(x,Y)\equiv f(x^p)x^q\Lambda_p(1/x,Y)\pmod p .
+\]
+Evaluating at \(Y_0=\psi\) shows that
+\(\Lambda_p(1/x,\psi,Y')\) is divisible by \(p\) as a Laurent
+series with integral coefficients.
+
+For \(t\ge0\), with \(a_+=\max(a,0)\), define
+\begin{equation}\label{eq:phi}
+ w_s(t)=\left(B_s-\frac{sR_s t}{5}
+              -\sum_{r<s} n_r(rt/5-\beta_r)_+\right)_+
+ \qquad(1\le s\le B).
+\end{equation}
+We claim that at least \(N w_s(p/N)\) restricted inputs
+independent modulo \(p\) can be chosen in \(\mathfrak a^s\).
+Here and below the input module is over \(\mathbb Z_p\).
+
+Start with \(\Lambda_p^s\) times the monomials in \(Y\) of degree
+\(B-s\) times \(1,z,\ldots,z^{M_0-sq}\). These
+\(R_s(h_B-sq)_+\) inputs are independent modulo \(p\).
+If \(sq\ge h_B\) the claim is vacuous, since \(B_s\le R_s\beta_B\).
+Otherwise impose the conditions on \(\widetilde P\) at all \(r\ge s\)
+by linear equations. These cost at most
+\(\sum_{r\ge s}n_r(h_B-h_r)\) dimensions. Taking kernels of such
+equations preserves independence modulo \(p\) for a basis of the
+kernel, since the quotient embeds in a free \(\mathbb Z_p\)-module
+and is therefore free.
+
+Now process \(r=s-1,\ldots,0\) in descending order. Each coefficient
+at \(Y_0^r\) in \(\widetilde P\) is divisible by \(p^{s-r}\) because
+\(P\in\mathfrak a^s\) and the \(Y_0\)-constant term of
+\(\widetilde\Lambda_p\) is divisible by \(p\).
+To remove a term \(b z^i Y_0^r(Y')^\nu\) of \(\widetilde P\)
+with \(i\ge\max(h_r,rq)\), subtract from \(P\) the polynomial
+\[
+                    b z^{i-rq}\Lambda_p^r(Y')^\nu .
+\]
+This has the required leading term after substitution, remains in
+\(\mathfrak a^s\), leaves all higher \(Y_0\)-exponents unchanged,
+and is zero modulo \(p\). Do this in decreasing order of \(i\).
+The remaining restrictions at exponent \(r\) cost at most
+\(n_r(rq-h_r)_+\) linear equations. These corrections are linear in
+the initial inputs. Thus the dimension retained is at least
+\[
+ \sum_{r\ge s} n_r h_r -sR_s q-\sum_{r<s} n_r(rq-h_r)_+ .
+\]
+This proves the claim by \(h_r\ge\beta_r N,\ q\le p/5\) and the
+trivial lower bound zero.
+
+All derivative polynomials \(\mathcal P_j\) of these inputs belong
+to \(\mathfrak a^s\) by the recurrence in Section~\ref{sec:infinity}.
+At \(Y=e_0\) the form \(\Lambda_p\) vanishes modulo \((p,Q_1)\),
+even if \(Q_1\bmod p\) has repeated factors.
+For \(j<T\), the scalar \(\kappa_j/j!\) is \(p\)-integral.
+Indeed \(j<0.044N<5p\), so \(v_p(j!)\le4\), and whenever
+\(p\le j\) the power of \(L_{5j}\) in the definition of \(\kappa_j\)
+suffices. Thus the scaled outputs modulo \(Q_1\) are divisible by \(p^s\).
+
+By the Chinese remainder theorem we can work with the \(Q_1,Q_2\)
+outputs separately. The \(Q_2\) projection has rank at most \(4mT\).
+Taking its kernel on the input span as above gives at least
+\(Nw_s(p/N)-4mT\) inputs independent modulo \(p\) with all outputs
+in \(p^s\). By Smith normal form, at least this many invariant
+factors are divisible by \(p^s\). Indeed in diagonal coordinates
+a vector with output in \(p^s\) must be zero modulo \(p\) at every
+position whose diagonal entry has valuation less than \(s\).
+The product of the invariant factors divides every maximal minor. Hence
+\begin{equation}\label{eq:smith}
+ v_p(\Delta)\ \ge\ \sum_{s=1}^B \big(Nw_s(p/N)-4mT\big).
+\end{equation}
+
+\subsection{Summing over primes}
+
+Set \(\varepsilon=0.0002,\ \eta=0.000001\), and in band \(m\) set
+\(a=1/(m+1),\ c=1/(m+1/5)\).
+For each decreasing, nonnegative piecewise linear weight \(w_s\),
+partial summation using \eqref{eq:theta2} gives
+\begin{equation}\label{eq:sumlower}
+ \frac1N\sum_{aN<p\le cN}w_s(p/N)\log p
+ \ \ge\ (1-\varepsilon)\int_a^c w_s(t)\,dt
+                  -(\varepsilon+\eta)a w_s(a)=:I_{ms}.
+\end{equation}
+Indeed apply the lower bound both at the upper endpoint and to
+the integral against \(-w_s'\), and the upper bound at the lower
+endpoint. All arguments of \(\vartheta\) are at least \(10^8\).
+The total log weight of primes excluded in \eqref{eq:pband} is at most
+\(\log|Q(0)Q(A)|\le d\log(2A^2)<17d\) by \eqref{eq:radius}.
+
+Use \eqref{eq:smith}, \(w_s\le B_s\), and
+\(\vartheta(cN)-\vartheta(aN)\le N(c-a+\varepsilon a+\eta c)\).
+The three numerical estimates needed are
+\[
+ \frac{\sum_{m,s} I_{ms}}{B_0}>6.071,\qquad
+ \frac{4B}{B_0}\sum_{m=0}^{99}m(c-a+\varepsilon a+\eta c)<0.319,\qquad
+ \frac{17}{B_0}\sum_{s=1}^B B_s<86 .
+\]
+These use rational arithmetic only. For the integral in
+\eqref{eq:sumlower}, split at \(5\beta_r/r\) for \(1\le r<s\)
+and integrate the positive part of an affine function on each
+piece by trapezoids or triangles. All constants in this section
+are checked by \texttt{det\_check.py}. We obtain
+\begin{equation}\label{eq:detlower}
+ \frac{\log|\Delta|}{K_0 N}
+ >\frac{B_0 N}{K_0}
+       \left(6.071-0.319\frac{T}{N}-86\frac dN\right)
+ >\begin{cases}
+ 6.056 & (12000\le d<30000),\\
+ 5.979 & (d\ge30000).
+ \end{cases}
+\end{equation}
+Here we used \(K_0<B_0N+R\), \eqref{eq:Tbound}, and
+\(d/N<0.000003\) in the first case, \(d/N<0.001\) in the second.
+The contradiction with \eqref{eq:detupper} proves \eqref{eq:dmax}.
